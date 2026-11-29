@@ -10,6 +10,8 @@
 :root {
   --background: #ffebfa;
   --foreground: #171717;
+  /* the digicam tints the page toward the photo on screen; this eases it */
+  transition: --background 0.8s ease;
 }
 
 @theme inline {

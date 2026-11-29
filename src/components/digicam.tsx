@@ -602,7 +602,7 @@ function FlashButton({
 }
 
 // the camera flash: the page background snaps to white, then fades back to
-// pink over a second. it animates the --background variable itself, so
+// its color (pink, tinted by the photo on screen) over a second. it animates the --background variable itself, so
 // everything painted with it (the page, the flash button's patch) flashes
 // together. pressing again mid-flash starts it over.
 function flashBackground() {
@@ -622,6 +622,9 @@ function flashBackground() {
 // the 3rd glow ends at 2 + 6 + 6 + 1.2 = 15.2s after load.
 const FORCED_HINTS_MS = 2000 + 2 * 6000 + 1200;
 
+// how strongly the photo's color tints the page background (0–100)
+const TINT_PERCENT = 14;
+
 export function Digicam() {
   const [hoverPausesHints, setHoverPausesHints] = useState(false);
   useEffect(() => {
@@ -636,6 +639,28 @@ export function Digicam() {
   const [viewing, setViewing] = useState(false);
 
   const photo = photos[index] ?? null;
+
+  // the page background picks up a hint of the photo's caption color, and
+  // goes back to plain pink when the camera is off or this page is left
+  const tint = on ? photo?.color : "";
+  useEffect(() => {
+    const root = document.documentElement.style;
+    if (tint) {
+      root.setProperty(
+        "--background",
+        `color-mix(in oklab, #ffebfa ${100 - TINT_PERCENT}%, ${tint})`,
+      );
+    } else {
+      root.removeProperty("--background");
+    }
+  }, [tint]);
+  useEffect(
+    () => () => {
+      document.documentElement.style.removeProperty("--background");
+    },
+    [],
+  );
+
   const camera: CameraState = {
     hoverPausesHints,
     on,
