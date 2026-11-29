@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Lightbox } from "@/components/photo-grid";
 import { PHOTOS, type Photo } from "@/data/photos";
+import { playClick, playPower, playShutter } from "@/lib/sounds";
 
 type Box = { left: string; top: string; width: string; height: string };
 
@@ -173,7 +174,10 @@ function Hotspot({
   // CSS :active, which iOS Safari doesn't apply reliably to taps.
   const [down, setDown] = useState(false);
   const press = (isDown: boolean) => {
-    if (isDown) setDown(true);
+    if (isDown) {
+      setDown(true);
+      playClick();
+    }
     else setTimeout(() => setDown(false), 150);
     onPress?.(isDown);
   };
@@ -672,10 +676,15 @@ export function Digicam() {
         photos[(index - 1 + photos.length) % photos.length],
       ]),
     ].filter((n) => n && n !== photo),
-    togglePower: () => setOn((o) => !o),
+    togglePower: () => {
+      playPower(!on);
+      setOn((o) => !o);
+    },
     // only fires while the camera is on, like the other buttons
     flash: () => {
-      if (on) flashBackground();
+      if (!on) return;
+      flashBackground();
+      playShutter();
     },
     // wraps around at both ends; the buttons do nothing while it's off
     step: (dir) => {
