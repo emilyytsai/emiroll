@@ -13,7 +13,7 @@ export default function Gallery() {
     <ViewTransition>
       <main className="font-pretty flex flex-1 flex-col">
         <h1 className="-mt-1 px-6 text-2xl text-foreground/70">
-          a whole lot of little moments
+          a look into my camera roll
         </h1>
         <section className="px-6 pt-6 pb-12">
           <PhotoGrid />
