@@ -353,6 +353,22 @@ function Screen({
   const [settled, setSettled] = useState<Photo | null>(null);
   // src of the incoming photo once it has loaded and can fade in
   const [loaded, setLoaded] = useState<string | null>(null);
+  // the photo on top last render, to notice when it changes
+  const [shown, setShown] = useState<Photo | null>(photo);
+  // switched mid-fade (flipping quickly): show the new photo straight away
+  // instead of starting another fade
+  const [instant, setInstant] = useState(false);
+  if ((photo?.src.src ?? null) !== (shown?.src.src ?? null)) {
+    // whatever was on top (even half faded in) goes underneath, so a quick
+    // flip never uncovers an older photo from a few presses back
+    if (shown && loaded === shown.src.src) {
+      setInstant(settled?.src.src !== shown.src.src);
+      setSettled(shown);
+    } else {
+      setInstant(false);
+    }
+    setShown(photo);
+  }
   // only while a new photo is fading in. once every photo is deleted there's
   // nothing to fade to, so the last one mustn't linger over the empty message
   const under =
@@ -384,10 +400,19 @@ function Screen({
           alt={photo.caption || label}
           fill
           sizes={screenSizes(variant)}
-          onLoad={() => setLoaded(photo.src.src)}
+          onLoad={() => {
+            setLoaded(photo.src.src);
+            if (instant) setSettled(photo);
+          }}
           onTransitionEnd={() => setSettled(photo)}
-          className={`screen-photo object-cover transition-[opacity,scale] duration-400 ease-out ${
-            visible ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+          className={`screen-photo object-cover ${
+            instant
+              ? visible
+                ? "opacity-100"
+                : "opacity-0"
+              : `transition-[opacity,scale] duration-400 ease-out ${
+                  visible ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+                }`
           }`}
         />
       )}
