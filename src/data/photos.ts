@@ -2,7 +2,8 @@
 // they're imported rather than referenced by path so each one's URL carries a
 // hash of the file: replace a photo (same name, new picture) and the site
 // picks it up right away instead of serving a cached copy of the old one.
-// to add a photo: drop it in /public, import it below, and add a line.
+// to add a photo: drop it in /public, import it below, and add a line
+// (files are numbered in the order they appear).
 import type { StaticImageData } from "next/image";
 
 import img1 from "../../public/1.jpg";
@@ -24,6 +25,9 @@ import img16 from "../../public/16.jpg";
 import img17 from "../../public/17.jpg";
 import img18 from "../../public/18.jpg";
 import img19 from "../../public/19.jpg";
+import img20 from "../../public/20.jpg";
+import img21 from "../../public/21.jpg";
+import img22 from "../../public/22.jpg";
 
 // caption: one short line, or "" for none.
 // color: any CSS color for that caption ("#e8a0bf", "hotpink", "rgb(...)"),
@@ -51,15 +55,18 @@ export const PHOTOS: Photo[] = [
   { src: img6, caption: "mammoth w/ the bestie", color: "#556f9e" },
   { src: img7, caption: "tabling for doordash <3", color: "#bd2424" },
   { src: img8, caption: "my game dev team :D", color: "#633b31" },
-  { src: img9, caption: "the trio", color: "#94c21f" },
-  { src: img10, caption: "figbuild 2026!", color: "#2b45c9" },
-  { src: img11, caption: "panchiko concert", color: "#242491" },
-  { src: img12, caption: "digicam selfie :)", color: "#c76574" },
-  { src: img13, caption: "trip to solvang", color: "#d1a90a" },
-  { src: img14, caption: "dj mustard spring concert", color: "#555555" },
-  { src: img15, caption: "halloween party 2026", color: "#6b8fe3" },
-  { src: img16, caption: "nature walk", color: "#23916b" },
-  { src: img17, caption: "i love vgdc!", color: "#3c4aa3" },
-  { src: img18, caption: "more photobooth pics", color: "#6b2024" },
-  { src: img19, caption: "purple hair selfie :P", color: "#813ecf" },
+  { src: img9, caption: "last minute friendsgiving", color: "#424f6e" },
+  { src: img10, caption: "dressed up for halloween", color: "#41c4a3" },
+  { src: img11, caption: "the trio", color: "#94c21f" },
+  { src: img12, caption: "figbuild 2026!", color: "#2b45c9" },
+  { src: img13, caption: "panchiko concert", color: "#242491" },
+  { src: img14, caption: "digicam selfie :)", color: "#c76574" },
+  { src: img15, caption: "trip to solvang", color: "#d1a90a" },
+  { src: img16, caption: "dj mustard spring concert", color: "#555555" },
+  { src: img17, caption: "halloween party 2026", color: "#6b8fe3" },
+  { src: img18, caption: "nature walk", color: "#23916b" },
+  { src: img19, caption: "my cat muffin", color: "#db8a4d" },
+  { src: img20, caption: "i love vgdc!", color: "#3c4aa3" },
+  { src: img21, caption: "more photobooth pics", color: "#6b2024" },
+  { src: img22, caption: "purple hair selfie :P", color: "#813ecf" },
 ];
