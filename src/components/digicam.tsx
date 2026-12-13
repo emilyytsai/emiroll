@@ -9,6 +9,7 @@ import {
 } from "@/components/pattern-backdrop";
 import { Lightbox } from "@/components/photo-grid";
 import { PHOTOS, type Photo } from "@/data/photos";
+import { loadingDone } from "@/lib/loading";
 import { playClick, playPower, playShutter } from "@/lib/sounds";
 
 type Box = { left: string; top: string; width: string; height: string };
@@ -639,8 +640,16 @@ const TINT_PERCENT = 14;
 export function Digicam() {
   const [hoverPausesHints, setHoverPausesHints] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setHoverPausesHints(true), FORCED_HINTS_MS);
-    return () => clearTimeout(t);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    let left = false;
+    // the hints wait for the loading screen (globals.css), so this does too
+    loadingDone.then(() => {
+      if (!left) t = setTimeout(() => setHoverPausesHints(true), FORCED_HINTS_MS);
+    });
+    return () => {
+      left = true;
+      clearTimeout(t);
+    };
   }, []);
   const [on, setOn] = useState(true);
   // deleting only hides a photo for this visit; a reload brings them all back

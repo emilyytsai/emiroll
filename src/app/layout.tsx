@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { LoadingScreen } from "@/components/loading-screen";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -33,6 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${prettyNotes.variable} ${playpenSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <LoadingScreen />
+        {/* the loading screen needs JavaScript to go away */}
+        <noscript>
+          <style>{`.loading-screen { display: none } .header-logo { visibility: visible !important }`}</style>
+        </noscript>
         <SiteHeader />
         {children}
         <SiteFooter />
