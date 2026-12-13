@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  PatternBackdrop,
+  type Direction,
+} from "@/components/pattern-backdrop";
 import { Lightbox } from "@/components/photo-grid";
 import { PHOTOS, type Photo } from "@/data/photos";
 import { playClick, playPower, playShutter } from "@/lib/sounds";
@@ -217,6 +221,9 @@ function Hotspot({
           style={{
             clipPath:
               variant === "desktop" ? part.desktopClip : part.mobileClip,
+            // only over the camera itself, so the pattern behind it stays put
+            maskImage: `url(${variant === "desktop" ? "/camera.png" : "/camera-mobile.png"})`,
+            maskSize: "100% 100%",
           }}
         />
       )}
@@ -642,7 +649,21 @@ export function Digicam() {
   // the screen tapped open into the full-photo view (mobile)
   const [viewing, setViewing] = useState(false);
 
+  // which way the last photo change went, so the pattern behind slides to match
+  const [direction, setDirection] = useState<Direction>(0);
+
   const photo = photos[index] ?? null;
+  // the photos either side of the one on screen
+  const neighbors = useMemo(
+    () =>
+      [
+        ...new Set([
+          photos[(index + 1) % photos.length],
+          photos[(index - 1 + photos.length) % photos.length],
+        ]),
+      ].filter((n) => n && n !== photos[index]),
+    [photos, index],
+  );
 
   // the page background picks up a hint of the photo's caption color, and
   // goes back to plain pink when the camera is off or this page is left
@@ -670,14 +691,10 @@ export function Digicam() {
     on,
     photo,
     label: `photo ${index + 1} of ${photos.length}`,
-    neighbors: [
-      ...new Set([
-        photos[(index + 1) % photos.length],
-        photos[(index - 1 + photos.length) % photos.length],
-      ]),
-    ].filter((n) => n && n !== photo),
+    neighbors,
     togglePower: () => {
       playPower(!on);
+      setDirection(0);
       setOn((o) => !o);
     },
     // only fires while the camera is on, like the other buttons
@@ -689,12 +706,14 @@ export function Digicam() {
     // wraps around at both ends; the buttons do nothing while it's off
     step: (dir) => {
       if (!on || photos.length === 0) return;
+      setDirection(dir);
       setIndex((i) => (i + dir + photos.length) % photos.length);
     },
     // drops the photo on screen and shows the one after it (or the new
     // last one, if the last photo was deleted)
     remove: () => {
       if (!on || !photo) return;
+      setDirection(1);
       setPhotos((list) => list.filter((p) => p !== photo));
       setIndex((i) => Math.max(0, Math.min(i, photos.length - 2)));
     },
@@ -703,8 +722,20 @@ export function Digicam() {
     },
   };
 
+  // flipping photos in the fullscreen view (wraps around at both ends)
+  const viewPhoto = (i: number | null) => {
+    if (i === null) return setViewing(false);
+    setDirection(i === (index + 1) % photos.length ? 1 : -1);
+    setIndex(i);
+  };
+
   return (
     <>
+      <PatternBackdrop
+        photo={on ? photo : null}
+        direction={direction}
+        neighbors={neighbors}
+      />
       <Camera variant="desktop" {...camera} />
       <Camera variant="mobile" {...camera} />
       {/* the gallery's full-photo view; flipping photos in it flips the
@@ -712,7 +743,7 @@ export function Digicam() {
       <Lightbox
         photos={photos}
         index={viewing ? index : null}
-        setIndex={(i) => (i === null ? setViewing(false) : setIndex(i))}
+        setIndex={viewPhoto}
       />
     </>
   );
