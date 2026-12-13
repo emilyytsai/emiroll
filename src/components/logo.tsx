@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import logo from "../../public/header.png";
-import logoFlicker from "../../public/header-flicker.png";
 
 // invert-[.91] turns the white art into the site's dark text color (#171717).
 const LOGO =
@@ -15,7 +14,8 @@ const LENS_RADIUS = "2.6%";
 const LENS_CENTER = "66.86% 54.07%";
 
 // the emiroll logo, in three layers so its stars can move. used by the header
-// and the loading screen, which each bring their own animations.
+// and the loading screen, which each bring their own animations. every layer is
+// the same image cut differently, so they all show up at the same moment.
 export function Logo({
   artWidth,
   className = "",
@@ -29,9 +29,9 @@ export function Logo({
   starClassName?: string;
   lensClassName?: string;
 }) {
-  const layer = (src: StaticImageData, layerClass: string, style: CSSProperties) => (
+  const layer = (layerClass: string, style: CSSProperties) => (
     <Image
-      src={src}
+      src={logo}
       alt=""
       width={artWidth}
       height={artWidth}
@@ -42,17 +42,18 @@ export function Logo({
   );
   return (
     <span className={`relative block aspect-[698/184] ${className}`}>
-      {/* the logo without its stars: the flicker art has an empty lens, and the "i" star is cut out */}
-      {layer(logoFlicker, "", {
+      {/* the logo without its stars: the "i" star is clipped off and the lens star masked out */}
+      {layer("", {
         clipPath: `polygon(0 0, ${STAR_OUTLINE}, 100% 0, 100% 100%, 0 100%)`,
+        maskImage: `radial-gradient(${LENS_RADIUS} ${LENS_RADIUS} at ${LENS_CENTER}, transparent 99%, black)`,
       })}
       {/* the star on the "i", which spins */}
-      {layer(logo, `${starClassName} motion-reduce:animate-none`, {
+      {layer(`${starClassName} motion-reduce:animate-none`, {
         clipPath: `polygon(${STAR_OUTLINE})`,
         transformOrigin: STAR_CENTER,
       })}
       {/* the star in the camera lens, which flickers */}
-      {layer(logo, `${lensClassName} motion-reduce:animate-none`, {
+      {layer(`${lensClassName} motion-reduce:animate-none`, {
         clipPath: `circle(${LENS_RADIUS} at ${LENS_CENTER})`,
       })}
     </span>

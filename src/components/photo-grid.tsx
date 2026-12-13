@@ -66,11 +66,13 @@ export function PhotoGrid() {
               style={{ "--mobile-order": mobileOrderFor(photo, i) } as CSSProperties}
               className={`order-(--mobile-order) md:order-none ${SPAN_CLASS[span]}`}
             >
+              {/* items-stretch: Safari 16 doesn't stretch what's in a button by
+                  default, which left the photos 0px wide */}
               <button
                 type="button"
                 onClick={() => setOpen(i)}
                 aria-label={`open photo ${i + 1}: ${photo.caption}`}
-                className="group flex h-full w-full cursor-zoom-in flex-col text-left outline-none focus-visible:ring-2 focus-visible:ring-foreground/50"
+                className="group flex h-full w-full cursor-zoom-in flex-col items-stretch text-left outline-none focus-visible:ring-2 focus-visible:ring-foreground/50"
               >
                 <span className="relative block min-h-0 flex-1 overflow-hidden bg-foreground/10">
                   <Image

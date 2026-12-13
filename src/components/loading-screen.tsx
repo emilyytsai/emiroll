@@ -70,6 +70,10 @@ export function LoadingScreen() {
       }
       if (cancelled || !cover.current) return;
       idle.forEach((a) => a.cancel());
+      // sit on a whole pixel, or the logo lands slightly off from the header's
+      const spot = el.getBoundingClientRect();
+      el.style.left = `${Math.round(spot.x)}px`;
+      el.style.top = `${Math.round(spot.y)}px`;
       // let the still logo draw before it moves, so the first frames don't stutter
       await nextFrame();
       await nextFrame();
@@ -115,10 +119,11 @@ export function LoadingScreen() {
     >
       {/* always the plain pink, not the color tinted by the photo */}
       <div ref={cover} className="absolute inset-0 bg-[#ffebfa] will-change-[opacity]" />
-      {/* centered on a whole pixel, or the logo lands slightly off from the header's */}
+      {/* no round() here: Safari 16 drops it when it's given a percentage, which
+          left the logo in the corner. it's put on a whole pixel above instead */}
       <div
         ref={logo}
-        className="absolute top-[round(50%-34px,1px)] left-[round(50%-8rem,1px)] origin-top-left will-change-transform sm:top-[round(50%-51px,1px)] sm:left-[round(50%-12rem,1px)]"
+        className="absolute top-[calc(50%-34px)] left-[calc(50%-8rem)] origin-top-left will-change-transform sm:top-[calc(50%-51px)] sm:left-[calc(50%-12rem)]"
       >
         <Logo
           artWidth={532}
