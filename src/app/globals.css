@@ -19,24 +19,38 @@
   --color-foreground: var(--foreground);
   --font-pretty: var(--font-pretty-notes);
 
-  /* header idle wave: each piece does a quick hop, then rests until the next wave */
-  --animate-wave: wave 5s ease-in-out infinite;
+  /* header star (the dot on the "i"): one full turn every 4s. The turn is the last 20% of the
+     cycle (0.8s), so when a hover ends the star rests first instead of spinning again right away. */
+  --animate-star-spin: star-spin 4s ease-in-out infinite;
 
-  /* plays every 5s. The hop is the last 4% of the cycle (~0.32s, the snappy hop); the rest is idle.
-     The hop sits at the END so that when the mouse leaves and the idle loop restarts, it rests
-     first instead of waving again right away. If you change the 8s, rescale these % to keep it snappy. */
-  @keyframes wave {
-    0%, 96%, 100% { transform: translateY(0); }
-    98% { transform: translateY(-4px); }
+  @keyframes star-spin {
+    0%, 80% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
-  /* header hover: the same wave, played once right away (keeps the per-letter stagger).
-     The logo's hover lift is a Tailwind class in site-header.tsx, not an animation here. */
-  --animate-wave-once: wave-once 0.32s ease-in-out;
+  /* header hover: the same turn, played once right away */
+  --animate-star-spin-once: star-spin-once 0.8s ease-in-out;
 
-  @keyframes wave-once {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+  @keyframes star-spin-once {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* header camera lens: its star flickers off and on twice, every 5s. The flicker is the last 10%
+     of the cycle (~0.5s). step-end makes it snap on and off, not fade. */
+  --animate-lens-flicker: lens-flicker 5s step-end infinite;
+
+  @keyframes lens-flicker {
+    0%, 92%, 98%, 100% { opacity: 1; }
+    90%, 95% { opacity: 0; }
+  }
+
+  /* header hover: the same flicker, played once right away */
+  --animate-lens-flicker-once: lens-flicker-once 0.5s step-end;
+
+  @keyframes lens-flicker-once {
+    0%, 50% { opacity: 0; }
+    20%, 80%, 100% { opacity: 1; }
   }
 
   /* camera button hints, so it's clear what's clickable: 2s after the page

@@ -1,49 +1,67 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { NavLink } from "@/components/nav-link";
+import logo from "../../public/header.png";
+import logoFlicker from "../../public/header-flicker.png";
 
-const LETTERS = "emiroll".split("");
-// seconds between each piece starting its hop, so the wave travels left → right
-const STAGGER = 0.08;
-// idle: slow looping wave. hover: swap to a one-shot wave so it plays right away.
-const WAVE =
-  "inline-block animate-wave group-hover:animate-wave-once motion-reduce:animate-none motion-reduce:group-hover:animate-none";
+// invert-[.91] turns the white art into the site's dark text color (#171717).
+const LOGO =
+  "pointer-events-none absolute top-[calc(-400/184*100%)] left-[calc(-155/698*100%)] h-auto w-[calc(966/698*100%)] max-w-none invert-[.91]";
+// the star on the "i"
+const STAR_OUTLINE =
+  "47.1% 0, 47.1% 46.79%, 49.69% 46.79%, 51.04% 47.41%, 53% 46.38%, 54.04% 45.13%, 54.04% 0";
+const STAR_CENTER = "50.38% 44.33%";
+// the star in the camera lens/flicker
+const LENS_RADIUS = "2.6%";
+const LENS_CENTER = "67.4% 54.98%";
+
+function LogoLayer({
+  src,
+  className = "",
+  style,
+}: {
+  src: StaticImageData;
+  className?: string;
+  style: CSSProperties;
+}) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      width={268}
+      height={268}
+      loading="eager"
+      className={`${LOGO} ${className}`}
+      style={style}
+    />
+  );
+}
 
 export function SiteHeader() {
   return (
     // flex-wrap: on the narrowest phones (~320px) the nav link drops to its own row instead of
-    // squishing into the logo; ml-auto on <nav> keeps it right-aligned either way
-    <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-6 pt-6 pb-0 sm:gap-x-6">
+    <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-6 pt-6 pb-4 sm:gap-x-6 sm:pb-2">
       <Link href="/" aria-label="emiroll home" className="group shrink-0">
-        {/* hover lift: the whole logo rises a little and stays up while hovered. It's on this inner
-            wrapper (not the link) so the hover area stays put while the logo moves. */}
-        <span className="flex items-center gap-2 transition-transform duration-200 ease-out group-hover:-translate-y-1 motion-reduce:transition-none sm:gap-3">
-        {/* idle wave: each letter, then the smile, hops up and back down in turn, on a loop.
-            whitespace-nowrap: the letters are separate pieces, so without it the word can split across lines on phones. */}
-        <span aria-hidden className="font-pretty whitespace-nowrap text-4xl sm:text-5xl">
-          {LETTERS.map((letter, i) => (
-            <span
-              key={i}
-              className={WAVE}
-              style={{ animationDelay: `${i * STAGGER}s` }}
-            >
-              {letter}
-            </span>
-          ))}
-        </span>
-        <span
-          className={WAVE}
-          style={{ animationDelay: `${LETTERS.length * STAGGER}s` }}
-        >
-          <Image
-            src="/smile.png"
-            alt=""
-            width={46}
-            height={46}
-            loading="eager"
-            className="h-auto w-9 -translate-y-1.5 sm:w-[46px] sm:-translate-y-2"
+
+        <span className="relative block aspect-[698/184] w-36 transition-transform duration-200 ease-out group-hover:-translate-y-1 motion-reduce:transition-none sm:w-48">
+          {/* the logo without its stars: the flicker art has an empty lens, and the "i" star is cut out */}
+          <LogoLayer
+            src={logoFlicker}
+            style={{ clipPath: `polygon(0 0, ${STAR_OUTLINE}, 100% 0, 100% 100%, 0 100%)` }}
           />
-        </span>
+          {/* the star on the "i", which spins */}
+          <LogoLayer
+            src={logo}
+            className="animate-star-spin group-hover:animate-star-spin-once motion-reduce:animate-none motion-reduce:group-hover:animate-none"
+            style={{ clipPath: `polygon(${STAR_OUTLINE})`, transformOrigin: STAR_CENTER }}
+          />
+          {/* the star in the camera lens, which flickers */}
+          <LogoLayer
+            src={logo}
+            className="animate-lens-flicker group-hover:animate-lens-flicker-once motion-reduce:animate-none motion-reduce:group-hover:animate-none"
+            style={{ clipPath: `circle(${LENS_RADIUS} at ${LENS_CENTER})` }}
+          />
         </span>
       </Link>
       <nav className="ml-auto">
