@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
   PatternBackdrop,
   type Direction,
@@ -341,7 +341,7 @@ function Keychain({ variant }: { variant: "desktop" | "mobile" }) {
 
 const screenSizes = (variant: "desktop" | "mobile") =>
   variant === "desktop"
-    ? "(min-width: 768px) 460px, 0px"
+    ? "(min-width: 1921px) 810px, (min-width: 768px) 640px, 0px"
     : "(max-width: 767px) 200px, 0px";
 
 // the camera's screen: black when switched off, the current photo when on,
@@ -466,15 +466,19 @@ function Caption({
   const { caption, color } = photo ?? { caption: "", color: "" };
   return (
     <p
-      className={`caption font-pretty min-h-[1.5em] truncate text-center text-xl ${
+      className={`caption font-pretty min-h-[1.5em] truncate text-center ${
         color ? "" : "text-foreground/70"
-      } ${variant === "desktop" ? "absolute top-[89%] left-[2%] w-[85%]" : "mt-4 w-full"}`}
+      } ${variant === "desktop" ? "absolute top-[89%] left-[2%] w-[85%] text-[max(1.25rem,2.23cqw)]" : "mt-4 w-full text-xl"}`}
       style={color ? { color } : undefined}
     >
       {caption}
     </p>
   );
 }
+
+// the desktop camera grows to fill the height left between the header and the
+// footer (together about 21rem), between 56rem and 100rem wide
+const DESKTOP_WIDTH = `clamp(56rem, (100svh - 21rem) * ${2360 / 1640}, 100rem)`;
 
 type CameraState = {
   on: boolean;
@@ -515,8 +519,13 @@ function Camera({
     <div
       className={
         desktop
-          ? "hidden w-full max-w-4xl md:block"
+          ? "@container hidden w-full max-w-(--camera-width) md:block"
           : "block w-full max-w-md md:hidden"
+      }
+      style={
+        desktop
+          ? ({ "--camera-width": DESKTOP_WIDTH } as CSSProperties)
+          : undefined
       }
     >
       {/* group/cam: hovering anywhere on the camera pauses the button hints.
