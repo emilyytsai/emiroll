@@ -22,9 +22,12 @@ const playpenSans = localFont({
   display: "swap",
 });
 
+// also used for link previews, along with opengraph-image.png in this folder
 export const metadata: Metadata = {
-  title: "emiroll",
-  description: "emiroll",
+  title: "emiroll ★ emi's camera roll",
+  description: "an interactive, digicam-inspired camera roll with some of emi's favorite memories",
+  openGraph: { siteName: "emiroll", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
