@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { PHOTOS, type Photo } from "@/data/photos";
 
 type Span = NonNullable<Photo["span"]>;
@@ -37,6 +43,14 @@ function layoutFor(photo: Photo, span: Span) {
   return photo.layout ?? (span === "tall" ? "split" : "overlay");
 }
 
+// CSS order on phones: normally the photo's place in the list. mobileNextTo
+// borrows the other photo's place instead, and ties keep the list's order,
+// so the two land side by side.
+function mobileOrderFor(photo: Photo, i: number) {
+  const target = PHOTOS.findIndex((p) => p.src === photo.mobileNextTo);
+  return target === -1 ? i : target;
+}
+
 export function PhotoGrid() {
   const [open, setOpen] = useState<number | null>(null);
 
@@ -47,7 +61,11 @@ export function PhotoGrid() {
           const span = spanFor(photo, i);
           const split = layoutFor(photo, span) === "split";
           return (
-            <li key={photo.src.src} className={SPAN_CLASS[span]}>
+            <li
+              key={photo.src.src}
+              style={{ "--mobile-order": mobileOrderFor(photo, i) } as CSSProperties}
+              className={`order-(--mobile-order) md:order-none ${SPAN_CLASS[span]}`}
+            >
               <button
                 type="button"
                 onClick={() => setOpen(i)}

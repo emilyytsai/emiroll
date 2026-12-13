@@ -35,6 +35,16 @@ import img26 from "../../public/26.jpg";
 import img27 from "../../public/27.jpg";
 import img28 from "../../public/28.jpg";
 import img29 from "../../public/29.jpg";
+import img30 from "../../public/30.jpg";
+import img31 from "../../public/31.jpg";
+import img32 from "../../public/32.jpg";
+import img33 from "../../public/33.jpg";
+import img34 from "../../public/34.jpg";
+import img35 from "../../public/35.jpg";
+import img36 from "../../public/36.jpg";
+import img37 from "../../public/37.jpg";
+import img38 from "../../public/38.jpg";
+import img39 from "../../public/39.jpg";
 
 // caption: one short line, or "" for none.
 // color: any CSS color for that caption ("#e8a0bf", "hotpink", "rgb(...)"),
@@ -44,6 +54,8 @@ import img29 from "../../public/29.jpg";
 // span: "big" | "wide" | "tall" | "standard" (card size)
 // layout: "overlay" (caption on the photo) | "split" (caption block below)
 // tag: small label shown with the caption, e.g. "nov 2026" or "friends"
+// mobileNextTo: on phones only, move this card next to another photo's (e.g.
+// img19); bigger screens keep the order of the list
 export type Photo = {
   src: StaticImageData;
   caption: string;
@@ -51,6 +63,7 @@ export type Photo = {
   span?: "big" | "wide" | "tall" | "standard";
   layout?: "overlay" | "split";
   tag?: string;
+  mobileNextTo?: StaticImageData;
 };
 
 export const PHOTOS: Photo[] = [
@@ -60,27 +73,37 @@ export const PHOTOS: Photo[] = [
   { src: img4, caption: "node buds family @ the beach", color: "#f57a07" },
   { src: img5, caption: "sawdust festival", color: "#7a3b4a" },
   { src: img6, caption: "very performative", color: "#b5652b" },
-  { src: img7, caption: "mirror pic w/ friends ^_^", color: "#008f9c" },
-  { src: img8, caption: "mammoth w/ the bestie", color: "#556f9e" },
-  { src: img9, caption: "pretty mammoth view", color: "#c46f93" },
-  { src: img10, caption: "tabling for doordash <3", color: "#bd2424" },
-  { src: img11, caption: "my game dev team :D", color: "#633b31" },
-  { src: img12, caption: "golden gate at golden hour", color: "#d15b4b" },
-  { src: img13, caption: "vgdc demo day fall 2026", color: "#b8683a" },
-  { src: img14, caption: "last minute friendsgiving", color: "#424f6e" },
-  { src: img15, caption: "=^._.^=", color: "#317572" },
-  { src: img16, caption: "sea cliff sunset", color: "#e07b1a" },
-  { src: img17, caption: "the trio", color: "#5c7000" },
-  { src: img18, caption: "figbuild 2026!", color: "#2b45c9" },
-  { src: img19, caption: "panchiko concert", color: "#242491" },
-  { src: img20, caption: "digicam selfie :)", color: "#c76574" },
-  { src: img21, caption: "trip to solvang", color: "#8d7411" },
-  { src: img22, caption: "solvang dilly dally", color: "#a8741f" },
-  { src: img23, caption: "dj mustard spring concert", color: "#555555" },
-  { src: img24, caption: "halloween party 2026", color: "#6b8fe3" },
-  { src: img25, caption: "nature walk", color: "#23916b" },
-  { src: img26, caption: "my cat muffin", color: "#db8a4d" },
-  { src: img27, caption: "i love vgdc!", color: "#3c4aa3" },
-  { src: img28, caption: "more photobooth pics", color: "#6b2024" },
-  { src: img29, caption: "me as fern :P", color: "#813ecf", span: "big" },
+  { src: img7, caption: "night hike", color: "#4a5578" },
+  { src: img8, caption: "<3", color: "#008f9c" },
+  { src: img9, caption: "mammoth w/ the bestie", color: "#556f9e" },
+  { src: img10, caption: "pretty mammoth view", color: "#c46f93" },
+  { src: img11, caption: "tabling for doordash <3", color: "#bd2424" },
+  { src: img12, caption: "my game dev team :D", color: "#633b31" },
+  { src: img13, caption: "golden gate at golden hour", color: "#d15b4b" },
+  { src: img14, caption: "🚶‍♀️" },
+  { src: img15, caption: "vgdc demo day fall 2026", color: "#b8683a" },
+  { src: img16, caption: "last minute friendsgiving", color: "#424f6e" },
+  { src: img17, caption: "=^._.^=", color: "#317572" },
+  { src: img18, caption: "sea cliff sunset", color: "#e07b1a" },
+  { src: img19, caption: "downtown san fran", color: "#a8741f" },
+  { src: img20, caption: "the trio", color: "#5c7000" },
+  { src: img21, caption: "figbuild 2026!", color: "#2b45c9" },
+  { src: img22, caption: "pretty sky", color: "#5d7ba6" },
+  { src: img23, caption: "panchiko concert", color: "#242491", mobileNextTo: img19 },
+  { src: img24, caption: "digicam selfie :)", color: "#c76574" },
+  { src: img25, caption: "summer 2026", color: "#c9781f" },
+  { src: img26, caption: "trip to solvang", color: "#8d7411" },
+  { src: img27, caption: "solvang dilly dally", color: "#a8741f" },
+  { src: img28, caption: "dj mustard spring concert", color: "#555555" },
+  { src: img29, caption: "halloween party 2026", color: "#6b8fe3" },
+  { src: img30, caption: "nature walk", color: "#23916b" },
+  { src: img31, caption: "i love bees", color: "#9a6a2f" },
+  { src: img32, caption: "my cat muffin", color: "#db8a4d" },
+  { src: img33, caption: "city view", color: "#5a5a52" },
+  { src: img34, caption: "i love vgdc!", color: "#3c4aa3" },
+  { src: img35, caption: ":P", color: "#7d2440" },
+  { src: img36, caption: "more photobooth pics", color: "#6b2024" },
+  { src: img37, caption: "photoception", color: "#2f7f86" },
+  { src: img38, caption: "yum", color: "#b3261e" },
+  { src: img39, caption: "me as fern ^_^", color: "#813ecf", span: "big" },
 ];
