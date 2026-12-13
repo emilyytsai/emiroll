@@ -1,7 +1,7 @@
 "use client";
 
 import { getImageProps, type StaticImageData } from "next/image";
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { PATTERNS, type Pattern } from "@/data/patterns";
 import { PHOTOS, type Photo } from "@/data/photos";
@@ -141,8 +141,19 @@ export function PatternBackdrop({
     }
   }, [neighbors]);
 
-  const move: Move = { direction };
-  const pattern = photo && patternFor(photo);
+  // the pattern on the page. it waits for the last one to finish leaving, then
+  // skips to the latest photo, so there are never more than two at once. the
+  // layers are huge: flipping quickly used to stack up dozens of them, enough
+  // to run iPhones out of memory and crash the page.
+  const [shown, setShown] = useState({ photo, direction });
+  const [leaving, setLeaving] = useState(false);
+  if (!leaving && photo !== shown.photo) {
+    setShown({ photo, direction });
+    setLeaving(shown.photo !== null);
+  }
+
+  const move: Move = { direction: shown.direction };
+  const pattern = shown.photo && patternFor(shown.photo);
 
   return (
     // reducedMotion="user" drops the slide and keeps the fade
@@ -157,10 +168,14 @@ export function PatternBackdrop({
         className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh overflow-hidden [--slide-x:0] [--slide-y:1] [--tile:620px] [--travel:var(--phone-travel)] md:[--slide-x:1] md:[--slide-y:0] md:[--tile:1100px] md:[--travel:1]"
         style={{ "--phone-travel": PHONE_TRAVEL } as CSSProperties}
       >
-        <AnimatePresence initial={false} custom={move}>
-          {photo && pattern && (
+        <AnimatePresence
+          initial={false}
+          custom={move}
+          onExitComplete={() => setLeaving(false)}
+        >
+          {shown.photo && pattern && (
             <motion.div
-              key={photo.src.src}
+              key={shown.photo.src.src}
               custom={move}
               variants={FADE_VARIANTS}
               initial="enter"
