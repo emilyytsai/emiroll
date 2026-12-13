@@ -8,6 +8,17 @@ const prettyNotes = localFont({
   src: "./fonts/PrettyNotes-Regular.otf",
   variable: "--font-pretty-notes",
   display: "swap",
+  // skip the automatic Arial fallback, so missing characters use Playpen Sans
+  adjustFontFallback: false,
+});
+
+// for the numbers and symbols Pretty Notes doesn't have
+const playpenSans = localFont({
+  src: "./fonts/PlaypenSans-SemiBold.woff2",
+  // shrinks it to sit with the Pretty Notes letters
+  declarations: [{ prop: "size-adjust", value: "65%" }],
+  variable: "--font-playpen-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -19,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${prettyNotes.variable} h-full antialiased`}
+      className={`${prettyNotes.variable} ${playpenSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader />
