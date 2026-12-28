@@ -12,8 +12,8 @@ import { PHOTOS, type Photo } from "@/data/photos";
 
 type Span = NonNullable<Photo["span"]>;
 
-// card size → grid cells. 2 columns on phones, 4 from md up; rows are a fixed
-// height and `grid-flow-dense` backfills holes, so mixed sizes pack tightly.
+// card size → grid cells. 2 columns on phones, 4 from md up; rows are a set
+// height (only a centered card can stretch its own) and `grid-flow-dense` backfills holes, so mixed sizes pack tightly.
 const SPAN_CLASS: Record<Span, string> = {
   big: "col-span-2 row-span-2",
   wide: "col-span-2",
@@ -56,7 +56,7 @@ export function PhotoGrid() {
 
   return (
     <>
-      <ul className="grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:auto-rows-[220px] md:grid-cols-4">
+      <ul className="grid grid-flow-dense auto-rows-[minmax(160px,auto)] grid-cols-2 gap-3 sm:auto-rows-[minmax(200px,auto)] md:auto-rows-[minmax(220px,auto)] md:grid-cols-4">
         {PHOTOS.map((photo, i) => {
           const span = spanFor(photo, i);
           const split = layoutFor(photo, span) === "split";
@@ -64,7 +64,13 @@ export function PhotoGrid() {
             <li
               key={photo.src.src}
               style={{ "--mobile-order": mobileOrderFor(photo, i) } as CSSProperties}
-              className={`order-(--mobile-order) md:order-none ${SPAN_CLASS[span]}`}
+              className={`order-(--mobile-order) md:order-none ${SPAN_CLASS[span]} ${
+                // takes a full row, with the card in the middle at about one
+                // and a half columns wide (a little less on phones)
+                photo.centered
+                  ? "col-span-full aspect-[4/3] w-3/5 self-start justify-self-center md:w-[36%]"
+                  : ""
+              } ${photo.mobileFull ? "max-md:col-span-2" : ""}`}
             >
               {/* items-stretch: Safari 16 doesn't stretch what's in a button by
                   default, which left the photos 0px wide */}
@@ -79,7 +85,13 @@ export function PhotoGrid() {
                     src={photo.src}
                     alt={photo.caption}
                     fill
-                    sizes={SPAN_SIZES[span]}
+                    sizes={
+                      photo.centered
+                        ? "(min-width: 768px) 36vw, 60vw"
+                        : photo.mobileFull
+                          ? SPAN_SIZES[span].replace(/\d+vw$/, "100vw")
+                          : SPAN_SIZES[span]
+                    }
                     placeholder="blur"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
