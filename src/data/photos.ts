@@ -56,6 +56,7 @@ import img47 from "../../public/47.jpg";
 import img48 from "../../public/48.jpg";
 import img49 from "../../public/49.jpg";
 import img50 from "../../public/50.jpg";
+import img51 from "../../public/51.jpg";
 
 // caption: one short line, or "" for none.
 // color: any CSS color for that caption ("#e8a0bf", "hotpink", "rgb(...)"),
@@ -85,8 +86,8 @@ export type Photo = {
 // always the last two photos, side by side in the middle of their own row.
 // new photos go in PHOTOS below, above the line that adds these.
 const LAST_PAIR: Photo[] = [
-  { src: img49, caption: ":3", color: "#7a4a80", span: "standard", pair: "left" },
-  { src: img50, caption: "me as fern", color: "#813ecf", span: "standard", pair: "right" },
+  { src: img50, caption: "^_^", color: "#7a4a80", span: "standard", pair: "left" },
+  { src: img51, caption: "me as fern", color: "#813ecf", span: "standard", pair: "right" },
 ];
 
 export const PHOTOS: Photo[] = [
@@ -120,23 +121,24 @@ export const PHOTOS: Photo[] = [
   { src: img28, caption: ":)", color: "#c76574", span: "standard" },
   { src: img29, caption: "05/30/26", color: "#c9781f", span: "wide" },
   { src: img30, caption: "i love bees", color: "#9a6a2f" },
-  { src: img31, caption: "my cat muffin", color: "#db8a4d" },
+  { src: img31, caption: "my cat muffin", color: "#db8a4d", mobileNextTo: img30 },
   { src: img32, caption: "😎", color: "#5b6f8c", span: "standard" },
   { src: img33, caption: "trip to solvang", color: "#8d7411" },
   { src: img34, caption: "08/10/26", color: "#a8741f" },
   { src: img35, caption: "xmas fit", color: "#7a1f35" },
-  { src: img36, caption: "halloween 2026", color: "#6b8fe3", span: "wide" },
+  { src: img36, caption: "halloween 2026", color: "#6b8fe3", span: "standard" },
   { src: img37, caption: "nature walk", color: "#23916b", span: "wide" },
   { src: img38, caption: "vegas 2025", color: "#a8661c" },
   { src: img39, caption: "blues", color: "#4a63a3", span: "standard" },
   { src: img40, caption: "dj mustard spring concert", color: "#555555", span: "standard" },
   { src: img41, caption: "11/07/25", color: "#d9566b", span: "standard" },
-  { src: img42, caption: "12/04/25", color: "#a87a4f", span: "tall" },
-  { src: img43, caption: ":P", color: "#7d2440", span: "wide" },
-  { src: img44, caption: "photoception", color: "#2f7f86", mobileFull: true },
-  { src: img45, caption: "yum", color: "#b3261e", span: "standard" },
-  { src: img46, caption: "i have a photobooth addiction", color: "#6b2024" },
-  { src: img47, caption: "city view", color: "#5a5a52" },
-  { src: img48, caption: "pretty sky", color: "#5d7ba6", span: "wide" },
+  { src: img42, caption: "city view", color: "#5a5a52" },
+  { src: img43, caption: "i have a photobooth addiction", color: "#6b2024" },
+  { src: img44, caption: ":P", color: "#7d2440", span: "standard" },
+  { src: img45, caption: "photoception", color: "#2f7f86", mobileFull: true },
+  { src: img46, caption: "yum", color: "#b3261e", span: "standard" },
+  { src: img47, caption: "12/04/25", color: "#a87a4f", span: "tall" },
+  { src: img48, caption: "toe beans", color: "#5870b5", span: "tall" },
+  { src: img49, caption: "pretty sky", color: "#5d7ba6", span: "wide" },
   ...LAST_PAIR,
 ];
