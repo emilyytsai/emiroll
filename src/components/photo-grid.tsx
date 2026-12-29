@@ -130,8 +130,20 @@ export function PhotoGrid() {
   );
 }
 
+// close enlarged photo when clicking outside it
+function isOnPhoto(img: HTMLImageElement, photo: Photo, x: number, y: number) {
+  const box = img.getBoundingClientRect();
+  const { width, height } = photo.src;
+  const scale = Math.min(box.width / width, box.height / height);
+  return (
+    Math.abs(x - (box.left + box.width / 2)) <= (width * scale) / 2 &&
+    Math.abs(y - (box.top + box.height / 2)) <= (height * scale) / 2
+  );
+}
+
 // full-photo view. a native <dialog> gives Esc-to-close and keeps focus
-// inside while open; arrow keys flip photos, clicking the backdrop closes.
+// inside while open; arrow keys flip photos, clicking anywhere
+// but the photo (or the arrows) closes
 // also used by the digicam on mobile, with its own (deletable) photo list.
 export function Lightbox({
   index,
@@ -165,8 +177,16 @@ export function Lightbox({
       ref={ref}
       onClose={() => setIndex(null)}
       onClick={(e) => {
-        // the dialog itself is only "hit" on the backdrop / empty space
-        if (e.target === e.currentTarget) setIndex(null);
+        const target = e.target as Element;
+        // the arrows and × do their own thing
+        if (target.closest("button")) return;
+        if (
+          photo &&
+          target instanceof HTMLImageElement &&
+          isOnPhoto(target, photo, e.clientX, e.clientY)
+        )
+          return;
+        setIndex(null);
       }}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") step(1);
@@ -175,12 +195,7 @@ export function Lightbox({
       className="font-pretty m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/85"
     >
       {photo && index !== null && (
-        <div
-          className="flex h-full flex-col items-center justify-center gap-4 p-4 md:p-10"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setIndex(null);
-          }}
-        >
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-4 md:p-10">
           <div className="relative min-h-0 w-full flex-1">
             <Image
               key={photo.src.src}
