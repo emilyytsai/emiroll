@@ -13,7 +13,7 @@ import { PHOTOS, type Photo } from "@/data/photos";
 type Span = NonNullable<Photo["span"]>;
 
 // card size → grid cells. 2 columns on phones, 4 from md up; rows are a set
-// height (only a centered card can stretch its own) and `grid-flow-dense` backfills holes, so mixed sizes pack tightly.
+// height and `grid-flow-dense` backfills holes, so mixed sizes pack tightly.
 const SPAN_CLASS: Record<Span, string> = {
   big: "col-span-2 row-span-2",
   wide: "col-span-2",
@@ -65,10 +65,14 @@ export function PhotoGrid() {
               key={photo.src.src}
               style={{ "--mobile-order": mobileOrderFor(photo, i) } as CSSProperties}
               className={`order-(--mobile-order) md:order-none ${SPAN_CLASS[span]} ${
-                // takes a full row, with the card in the middle at about one
-                // and a half columns wide (a little less on phones)
-                photo.centered
-                  ? "col-span-full aspect-[4/3] w-3/5 self-start justify-self-center md:w-[36%]"
+                // each takes half the row and hugs the middle, at the width of
+                // a standard card (half its space, less half the 12px gap)
+                photo.pair
+                  ? `md:col-span-2 md:w-[calc(50%-6px)] ${
+                      photo.pair === "left"
+                        ? "md:justify-self-end"
+                        : "md:justify-self-start"
+                    }`
                   : ""
               } ${photo.mobileFull ? "max-md:col-span-2" : ""}`}
             >
@@ -86,11 +90,9 @@ export function PhotoGrid() {
                     alt={photo.caption}
                     fill
                     sizes={
-                      photo.centered
-                        ? "(min-width: 768px) 36vw, 60vw"
-                        : photo.mobileFull
-                          ? SPAN_SIZES[span].replace(/\d+vw$/, "100vw")
-                          : SPAN_SIZES[span]
+                      photo.mobileFull
+                        ? SPAN_SIZES[span].replace(/\d+vw$/, "100vw")
+                        : SPAN_SIZES[span]
                     }
                     placeholder="blur"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -99,7 +101,7 @@ export function PhotoGrid() {
                     <>
                       {/* scrim so white text reads on any photo */}
                       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-                      <span className="absolute inset-x-0 bottom-0 truncate p-3 text-base text-white md:p-4 md:text-lg">
+                      <span className="absolute inset-x-0 bottom-0 wrap-break-word p-3 text-base text-white md:p-4 md:text-lg">
                         {photo.caption}
                       </span>
                     </>
@@ -113,7 +115,7 @@ export function PhotoGrid() {
                       </span>
                     )}
                     <span
-                      className="block truncate text-base md:text-lg"
+                      className="block wrap-break-word text-base md:text-lg"
                       style={{ color: photo.color || undefined }}
                     >
                       {photo.caption}
@@ -226,7 +228,7 @@ export function Lightbox({
               {photo.tag && (
                 <span className="block text-sm opacity-60">{photo.tag}</span>
               )}
-              <span className="block truncate text-lg md:text-xl">
+              <span className="block wrap-break-word text-lg md:text-xl">
                 {photo.caption}
               </span>
             </p>
